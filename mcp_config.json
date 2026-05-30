@@ -1,0 +1,58 @@
+{
+  "mcpServers": {
+    "mcp-web-extractor": {
+      "command": "python",
+      "args": [
+        "-m",
+        "backend.mcp_tools.web_extraction_mcp"
+      ],
+      "env": {
+        "SERPER_API_KEY": "0784d5627e7864b0d05ca2afa1dea4ea93db7916"
+      }
+    },
+    "mcp-social-extractor": {
+      "command": "python",
+      "args": [
+        "-m",
+        "backend.mcp_tools.social_media_mcp"
+      ],
+      "env": {
+        "SERPER_API_KEY": "0784d5627e7864b0d05ca2afa1dea4ea93db7916"
+      }
+    },
+    "mcp-database-writer": {
+      "command": "python",
+      "args": [
+        "-m",
+        "backend.db_manager"
+      ],
+      "env": {
+        "DB_HOST": "localhost",
+        "DB_USER": "postgres"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp-server@latest"
+      ]
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres@latest",
+        "postgresql://postgres:postgres1237@localhost:5432/postgres"
+      ]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@latest",
+        "C:\\ZCA_AGENT\\backups"
+      ]
+    }
+  }
+}

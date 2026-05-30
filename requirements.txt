@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+crewai==0.22.5
+langchain
+langchain-groq
+playwright
+beautifulsoup4
+psycopg2-binary
+python-dotenv
+requests
+pydantic
